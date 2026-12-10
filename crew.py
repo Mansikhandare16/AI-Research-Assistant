@@ -1,3 +1,4 @@
+import litellm_patch  # noqa: F401
 from crewai import Crew
 
 from agents.research_specialist import research_specialist_agent

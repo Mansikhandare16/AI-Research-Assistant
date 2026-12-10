@@ -10,7 +10,7 @@ temperature = float(os.getenv("WRITER_AGENT_TEMPERATURE"))
 llm = LLM(
     model=model,
     temperature=temperature,
-    max_tokens=500
+    max_tokens=int(os.getenv("WRITER_MAX_TOKENS", 3000))
 )
 
 content_writer_agent = Agent(

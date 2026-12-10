@@ -1,6 +1,5 @@
 import streamlit as st
 import os
-import time
 from dotenv import load_dotenv
 from crew import research_crew
 
@@ -13,19 +12,6 @@ def check_api_keys():
     required_vars = ['SERPER_API_KEY', 'GROQ_API_KEY']
     missing_vars = [var for var in required_vars if not os.getenv(var)]
     return missing_vars
-
-
-def run_research_in_thread(research_assistant, topic, progress_container,
-                           status_container):
-    """Run research in a separate thread"""
-    try:
-        result = research_assistant.run_research(topic)
-        st.session_state.research_result = result
-        st.session_state.research_completed = True
-        st.session_state.research_error = None
-    except Exception as e:
-        st.session_state.research_error = str(e)
-        st.session_state.research_completed = True
 
 
 def main():
@@ -88,37 +74,20 @@ def main():
                 st.session_state.research_result = None
                 st.session_state.research_error = None
 
-                # Show progress
-                progress_container = st.container()
-                status_container = st.container()
+                # Remove old output files so stale results are never shown
+                for fname in ("research_findings.md", "analysis_report.md", "final_report.md"):
+                    if os.path.exists(fname):
+                        os.remove(fname)
 
-                with progress_container:
-                    st.info("🔄 Research in progress...")
-                    progress_bar = st.progress(0)
-
-                    # Simulate progress updates
-                    for i in range(101):
-                        progress_bar.progress(i)
-                        time.sleep(0.1)
-
-                with status_container:
-                    st.write("🔍 Research agents are working...")
-                    st.write("📊 Analyzing data...")
-                    st.write("✍️ Writing report...")
-
-                # Run research
-                try:
-                    result = research_crew.kickoff({"topic": topic})
-                    st.session_state.research_result = result
-                    st.session_state.research_completed = True
-                    st.session_state.research_error = None
-                except Exception as e:
-                    st.session_state.research_error = str(e)
-                    st.session_state.research_completed = True
-
-                # Clear progress indicators
-                progress_container.empty()
-                status_container.empty()
+                with st.spinner("Research agents are working. This can take a few minutes..."):
+                    try:
+                        result = research_crew.kickoff(inputs={"topic": topic})
+                        st.session_state.research_result = result
+                        st.session_state.research_completed = True
+                        st.session_state.research_error = None
+                    except Exception as e:
+                        st.session_state.research_error = str(e)
+                        st.session_state.research_completed = True
 
     with col2:
         st.header("📊 Status")

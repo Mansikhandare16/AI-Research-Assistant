@@ -16,7 +16,8 @@ writing_task = Task(
                 2. Write a well-structured, comprehensive report
                 3. Ensure clarity and readability for the target audience
                 4. Include executive summary, main content, and conclusions
-                5. Cite all sources appropriately
+                5. Cite sources only if they appear in the research findings (with their URLs).
+                   Never invent a reference. If a source is missing, say so.
 
                 The report should include:
                 - Executive Summary

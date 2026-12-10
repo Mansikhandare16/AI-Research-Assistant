@@ -1,5 +1,5 @@
 import textwrap
-
+import time
 from crewai import Task
 from agents.data_analyst import data_analyst_agent
 from tasks.research_task import research_task
@@ -26,5 +26,6 @@ analysis_task = Task(
                 """),
     expected_output="A detailed analysis report with insights, patterns, and conclusions",
     context=[research_task],
-    output_file="analysis_report.md"
+    output_file="analysis_report.md",
+    callback=lambda output: time.sleep(45),
     )
